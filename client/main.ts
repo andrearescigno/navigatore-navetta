@@ -291,15 +291,27 @@ function draw() {
   drawEta();
 }
 
+/** Barra in basso. I pulsanti si creano una volta sola: se cambiassero a ogni posizione GPS, un tocco potrebbe andare perso. */
+let eta: { box: HTMLElement; time: HTMLElement; info: HTMLElement; to: HTMLElement } | null = null;
 function drawEta() {
   const n = nav!, p = n.progress, to = destination();
+  if (!eta || eta.box.parentNode !== sheet) {
+    const time = h('b'), info = h('span'), where = h('span', { class: 'to' });
+    const more = h('button', { type: 'button', class: 'round', onclick: () => { n.full = !n.full; stopList(more); } });
+    eta = { time, info, to: where, box: h('div', { class: 'eta' }, h('button', { type: 'button', class: 'round', 'aria-label': 'Termina la navigazione', onclick: stopNav }, icon('close')), h('div', {}, time, info, where), more) };
+    sheet.prepend(eta.box); stopList(more);
+  }
   const at = p ? new Date(Date.now() + p.timeLeft * 1000).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : '';
-  const old = sheet.querySelector('.eta');
-  const box = h('div', { class: 'eta' }, h('button', { type: 'button', class: 'round', 'aria-label': 'Termina la navigazione', onclick: stopNav }, icon('close')),
-    h('div', {}, h('b', {}, p ? formatTime(p.timeLeft) : '--'), h('span', {}, p ? `${formatDist(p.left)}, arrivo ${at}` : ''), h('span', { class: 'to' }, `Verso ${to === festa ? 'la festa' : to.label}`)),
-    h('button', { type: 'button', class: 'round', 'aria-label': n.full ? 'Chiudi le fermate' : 'Mostra le fermate', 'aria-expanded': n.full, onclick: () => { n.full = !n.full; sheet.replaceChildren(); drawEta(); } }, icon(n.full ? 'down' : 'list')));
-  if (old) old.replaceWith(box); else sheet.prepend(box);
-  if (n.full && !sheet.querySelector('.scroll')) sheet.append(h('div', { class: 'scroll' }, h('h1', {}, tripName(trip!)),
+  eta.time.textContent = p ? formatTime(p.timeLeft) : '--';
+  eta.info.textContent = p ? `${formatDist(p.left)}, arrivo ${at}` : '';
+  eta.to.textContent = `Verso ${to === festa ? 'la festa' : to.label}`;
+}
+/** Apre o chiude l'elenco delle fermate sotto la barra. */
+function stopList(more: HTMLElement) {
+  const n = nav!;
+  more.setAttribute('aria-label', n.full ? 'Chiudi le fermate' : 'Mostra le fermate'); more.setAttribute('aria-expanded', String(n.full)); more.replaceChildren(icon(n.full ? 'down' : 'list'));
+  sheet.querySelector('.scroll')?.remove();
+  if (n.full) sheet.append(h('div', { class: 'scroll' }, h('h1', {}, tripName(trip!)),
     h('ol', { class: 'line' }, ...targets(trip!, plan!.stops).map((x, i) => h('li', { class: `${x === festa ? 'end' : ''} ${i < n.index ? 'past' : ''}` }, h('b', {}, x === festa ? 'Festa' : x.label), h('p', { class: 'who' }, plan!.stops[i]?.riders.map((r) => r.name).join(', ') ?? '')))),
     h('button', { type: 'button', class: 'btn small', onclick: () => { n.full = false; arrive(); } }, 'Sono già arrivato a questa tappa')));
 }
