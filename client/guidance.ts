@@ -43,7 +43,10 @@ export function describe(net: RoadNet, path: Path, target?: LonLat): Route {
   if (coords.length < 2) coords.push(coords[0]!);
   const cum = cumulative(coords), total = cum[cum.length - 1]!, n = path.pieces.length;
   const label = (i: number) => {
-    // il nome della strada presa: il primo tratto non anonimo entro 60 m
+    // il nome della strada presa: il primo tratto non anonimo entro 60 m. Un vialetto senza nome resta senza nome:
+    // con quello della strada dopo, la voce la annuncerebbe prima e dalla parte sbagliata
+    const first = net.edges[path.pieces[i]!.edge]!;
+    if (first.service && !first.name) return '';
     for (let j = i; j < n && starts[j]! - starts[i]! < 60; j++) {
       const e = net.edges[path.pieces[j]!.edge]!;
       if (e.ring) break;

@@ -21,7 +21,7 @@ Ogni push su `main` aggiorna l'app da solo. Se cambi `APP_PASSWORD`, tutti i tel
 
 ## Prima di partire
 
-- **Conferma dov'è la festa.** Il file dei giri dice solo "Via Statale Romana Sud". Tocca l'avviso giallo e cerca il civico, trascina la mappa o premi *Sono qui* quando sei sul posto. Resta salvato su quel telefono; per cambiarlo per tutti, modifica `festa` in `data/places.json` e togli `uncertain`.
+- **La festa è impostata da Air Fresch, Strada Statale Romana Sud 98.** Se il punto non è giusto, tocca *Sposta la festa* in fondo all'elenco dei giri: cerca il civico, trascina la mappa o premi *Sono qui* quando sei sul posto. Resta salvato su quel telefono; per cambiarlo per tutti, modifica `festa` in `data/places.json`.
 - **Prova un giro con Anteprima**: un'auto finta percorre l'itinerario.
 - Tieni il telefono in carica e l'app aperta in primo piano: a schermo spento il browser ferma il GPS.
 

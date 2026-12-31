@@ -54,6 +54,21 @@ suite('percorsi', () => {
       expect(s.off, p.label).toBeLessThan(90);
     }
   });
+  it('la festa è al civico 98 di Romana Sud, e si parte e si arriva dal suo piazzale', () => {
+    const street = json<Record<string, (string | number)[]>>('../public/data/addresses.json')['Strada Statale 413 Romana Sud']!, i = street.indexOf('98');
+    expect(dist(festa.point, [(street[i + 1] as number) / 1e5, (street[i + 2] as number) / 1e5])).toBeLessThan(30);
+    const s = net.snap(festa.point, festa)!, e = net.edges[s.edge]!;
+    expect(s.off).toBeLessThan(15); expect(e.service && !e.isPrivate).toBe(true);
+  });
+  it('il tempo mostrato non contiene la penalità usata per evitare i vialetti', () => {
+    const i = net.edges.findIndex((e) => e.service && !e.isPrivate && e.fwd && e.len > 60), e = net.edges[i]!;
+    const p = net.route({ edge: i, at: 0, point: e.coords[0]!, off: 0 }, { edge: i, at: 60, point: pointAt(e.coords, e.cum, 60), off: 0 })!;
+    expect(p.time).toBeCloseTo(60 / (e.speed / 3.6), 3);
+  });
+  it('uscendo dal piazzale della festa nomina la statale solo quando ci si entra', () => {
+    const s = go(festa, place('ravenna-7')).steps.slice(0, 3).map((x) => [x.kind, x.turn, x.road]);
+    expect(s).toEqual([['depart', 'straight', ''], ['turn', 'right', ''], ['turn', 'left', 'Strada Statale Romana Sud']]);
+  });
   it('ogni tratta di ogni giro ha un percorso continuo', () => {
     for (const t of trips) {
       const seq = [festa, ...bestOrder(net, festa, t.stops, festa).stops.map((s) => s.place), festa];
@@ -82,8 +97,8 @@ suite('percorsi', () => {
   });
   // Distanze di Google Maps, 31/12/2026: il percorso più veloce qui deve essere paragonabile.
   it.each([
-    ['festa', 'ravenna-7', 7032, 588], ['festa', 'iotti-6', 3142, 257], ['festa', 'correggio-28b', 4139, 263],
-    ['muratori-27', 'festa', 3090, 270], ['renoir-14', 'villafranca-5', 1774, 236],
+    ['festa', 'ravenna-7', 8911, 692], ['festa', 'iotti-6', 5021, 361], ['festa', 'correggio-28b', 6018, 367],
+    ['muratori-27', 'festa', 4977, 376], ['renoir-14', 'villafranca-5', 1774, 236],
   ])('da %s a %s è come Google Maps, entro il 25%%', (a, b, metres, seconds) => {
     const at = (id: string) => (id === 'festa' ? festa : place(id)), r = go(at(a), at(b));
     expect(r.dist / metres).toBeGreaterThan(0.75); expect(r.dist / metres).toBeLessThan(1.25);

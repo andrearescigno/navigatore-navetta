@@ -1,5 +1,5 @@
 {
-  "festa": { "label": "Festa", "detail": "Via Statale Romana Sud", "lat": 44.7514, "lon": 10.8765, "uncertain": "Il file dice solo “Via Statale Romana Sud”, senza numero civico." },
+  "festa": { "label": "Festa", "detail": "Strada Statale Romana Sud 98, da Air Fresch", "lat": 44.7375, "lon": 10.88993 },
   "places": [
     { "id": "ravenna-7", "label": "Via Ravenna 7", "road": "Via Ravenna", "lat": 44.796676, "lon": 10.878491, "match": ["via ravenna 7"] },
     { "id": "iotti-6", "label": "Via Nilde Iotti 6", "road": "Via Nilde Iotti", "lat": 44.77195, "lon": 10.863309, "match": ["via nilde iotti 6"] },

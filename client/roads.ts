@@ -94,6 +94,7 @@ export class RoadNet {
     return end ? bearing(p(l - s), p(l)) : bearing(p(0), p(s));
   }
 
+  /** Quanto pesa un arco nella scelta: vialetti e strade private costano di più, così si usano solo se servono. */
   private cost(e: Edge, len: number) {
     return (len / (e.speed / 3.6)) * (e.isPrivate ? 6 : e.service ? 2.5 : 1);
   }
@@ -149,8 +150,11 @@ export class RoadNet {
     return this.finish(pieces, last.cost);
   }
 
-  private finish(pieces: Piece[], time: number): Path {
-    return { pieces, time, dist: pieces.reduce((s, p) => s + Math.abs(p.to - p.from), 0) };
+  /** Il tempo mostrato è quello di guida: toglie dal costo la penalità dei vialetti. */
+  private finish(pieces: Piece[], cost: number): Path {
+    let time = cost, total = 0;
+    for (const p of pieces) { const e = this.edges[p.edge]!, len = Math.abs(p.to - p.from); total += len; time -= this.cost(e, len) - len / (e.speed / 3.6); }
+    return { pieces, time, dist: total };
   }
 }
 

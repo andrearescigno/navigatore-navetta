@@ -19,14 +19,16 @@ KX, KY = 111320 * math.cos(math.radians(44.77)), 111132
 def rows(name): return pq.read_table(SRC / f'{name}.parquet').to_pylist()
 def dist(a, b): return math.hypot((b[0] - a[0]) * KX, (b[1] - a[1]) * KY)
 def length(c): return sum(dist(a, b) for a, b in zip(c, c[1:]))
-# Overture chiama così la Statale 413 a sud di Carpi: i civici ufficiali dicono Romana Sud.
-RENAME = {'Strada Nazionale per Carpi Nord': 'Strada Statale Romana Sud'}
+# Overture chiama così i due tratti della Statale 413 a sud di Carpi: i civici ufficiali dicono Romana Sud.
+RENAME = {'Strada Nazionale per Carpi Nord': 'Strada Statale Romana Sud', 'Via Modena Carpi': 'Strada Statale Romana Sud'}
 def name_of(r): n = ((r.get('names') or {}).get('primary') or '').strip(); return RENAME.get(n, n)
 
 # ---------------------------------------------------------------- rete stradale
 DRIVABLE = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street', 'service'}
 # velocità medie in km/h, tarate sui tempi di Google Maps per le strade dei giri
 SPEED = {'motorway': 100, 'trunk': 75, 'primary': 54, 'secondary': 50, 'tertiary': 40, 'unclassified': 34, 'residential': 25, 'living_street': 12, 'service': 12}
+# strade classificate residenziali ma di scorrimento: Google Maps le percorre a più di 40 km/h
+SPEED_ROAD = {'Via Vasco Da Gama': 40}
 CAR = {'motor_vehicle', 'car', 'vehicle'}
 
 def covers(between, at): return between is None or between[0] <= at <= between[1]
@@ -150,7 +152,7 @@ def pack(c):
     return o
 roads = dict(bbox=[W, S, E, N], names=names, nodes=[v for p in node_xy for v in (I(p[0]), I(p[1]))],
     # a, b, nome, sigla, velocità media, limite, bandiere (1 avanti, 2 indietro, 4 rotatoria, 8 privata, 16 servizio, 32 rampa), geometria
-    edges=[[e['a'], e['b'], ni[e['name']], ni[e['ref']], min(e['limit'] + 4 if e['limit'] else 99, SPEED[e['cls']]) if e['limit'] < 60 else round(e['limit'] * .83), e['limit'],
+    edges=[[e['a'], e['b'], ni[e['name']], ni[e['ref']], min(e['limit'] + 4 if e['limit'] else 99, SPEED_ROAD.get(e['name'], SPEED[e['cls']])) if e['limit'] < 60 else round(e['limit'] * .9), e['limit'],
             e['fwd'] | e['bwd'] << 1 | e['ring'] << 2 | e['private'] << 3 | (e['cls'] == 'service') << 4 | e['link'] << 5, pack(e['geom'])] for e in edges],
     bans=[list(b) for b in sorted(bans)])
 OUT.mkdir(parents=True, exist_ok=True)
