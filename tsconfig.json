@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true, "noUncheckedIndexedAccess": true, "noEmit": true, "resolveJsonModule": true, "skipLibCheck": true, "types": ["vite/client", "node", "geojson"]
+  },
+  "include": ["client", "test", "vite.config.ts"]
+}

@@ -1,0 +1,13 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "navigatore-navetta",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-17",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		// Ogni richiesta passa prima dal Worker, che chiede la password.
+		"run_worker_first": true
+	}
+	// APP_PASSWORD si imposta nel pannello Cloudflare come secret (e in .dev.vars in locale): mai qui.
+}

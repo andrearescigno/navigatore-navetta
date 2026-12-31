@@ -1,0 +1,13 @@
+{
+  "festa": { "label": "Festa", "detail": "Via Statale Romana Sud", "lat": 44.7514, "lon": 10.8765, "uncertain": "Il file dice solo “Via Statale Romana Sud”, senza numero civico." },
+  "places": [
+    { "id": "ravenna-7", "label": "Via Ravenna 7", "road": "Via Ravenna", "lat": 44.796676, "lon": 10.878491, "match": ["via ravenna 7"] },
+    { "id": "iotti-6", "label": "Via Nilde Iotti 6", "road": "Via Nilde Iotti", "lat": 44.77195, "lon": 10.863309, "match": ["via nilde iotti 6"] },
+    { "id": "iotti-6", "match": ["via nilde iotti"], "note": "Nel file manca il civico: ipotizzato il 6, come gli altri del giro." },
+    { "id": "villafranca-5", "label": "Via Villafranca 5", "road": "Via Villafranca", "lat": 44.773508, "lon": 10.873029, "match": ["via villafranca 5", "via villa franca 5"] },
+    { "id": "muratori-27", "label": "Via L. A. Muratori 27", "road": "Via Ludovico Antonio Muratori", "lat": 44.772434, "lon": 10.885813, "match": ["via ludovico antonio muratori 27", "ludovico antonio muratori 27", "via ludovico muratori 27"] },
+    { "id": "muratori-37", "label": "Via L. A. Muratori 37", "road": "Via Ludovico Antonio Muratori", "lat": 44.771848, "lon": 10.885447, "match": ["via ludovico muratori 37"], "note": "All'andata la via indicata è il 27: controlla se il 37 è un refuso." },
+    { "id": "renoir-14", "label": "Via Renoir 14", "road": "Via Pierre Auguste Renoir", "lat": 44.770731, "lon": 10.856475, "match": ["via renoir 14"] },
+    { "id": "correggio-28b", "label": "SS 468 per Correggio 28/B", "road": "SS468", "lat": 44.767567, "lon": 10.836252, "match": ["strada statale 468 per correggio 28b", "strada statale per correggio 28b"] }
+  ]
+}

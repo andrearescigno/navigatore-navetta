@@ -1,0 +1,206 @@
+{
+  "festa": "Via Statale Romana Sud, Carpi",
+  "posti_per_giro": 6,
+  "max_giri_andata": 4,
+  "max_giri_ritorno": 4,
+  "persone": [
+    {
+      "id": 15,
+      "nome": "Asia Ferrari",
+      "biglietto": "solo ritorno",
+      "via_carico": null,
+      "via_scarico": "Via Renoir 14",
+      "giro_andata": null,
+      "giro_ritorno": 2
+    },
+    {
+      "id": 17,
+      "nome": "Letizia Bernardelli",
+      "biglietto": "solo ritorno",
+      "via_carico": null,
+      "via_scarico": "Via villa franca 5",
+      "giro_andata": null,
+      "giro_ritorno": 2
+    },
+    {
+      "id": 18,
+      "nome": "Alice Anselmo",
+      "biglietto": "solo ritorno",
+      "via_carico": null,
+      "via_scarico": "Via Villafranca 5",
+      "giro_andata": null,
+      "giro_ritorno": 2
+    },
+    {
+      "id": 4,
+      "nome": "Matteo Montanari",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Via Ravenna,7",
+      "via_scarico": "Via Ravenna, 7",
+      "giro_andata": 1,
+      "giro_ritorno": 1
+    },
+    {
+      "id": 5,
+      "nome": "Maria Giulia Giovanardi",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Via Ravenna 7 Carpi (MO)",
+      "via_scarico": "Via Ravenna 7 Carpi (MO)",
+      "giro_andata": 1,
+      "giro_ritorno": 1
+    },
+    {
+      "id": 6,
+      "nome": "Valentina Mariani",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Via Ravenna 7 carpi Mo 41012",
+      "via_scarico": "Via Ravenna 7 carpi Mo 41012",
+      "giro_andata": 1,
+      "giro_ritorno": 1
+    },
+    {
+      "id": 7,
+      "nome": "Athena Calzolari",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Via Ravenna 7 Carpi, Mo 41012",
+      "via_scarico": "Via Ravenna 7 Carpi, Mo 41012",
+      "giro_andata": 1,
+      "giro_ritorno": 1
+    },
+    {
+      "id": 8,
+      "nome": "Giorgia Bernardi",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Via Ravenna 7 Carpi MO",
+      "via_scarico": "Via Ravenna 7 Carpi MO",
+      "giro_andata": 1,
+      "giro_ritorno": 1
+    },
+    {
+      "id": 9,
+      "nome": "Ottavia Campedelli",
+      "biglietto": "solo andata",
+      "via_carico": "Via Nilde Iotti 6",
+      "via_scarico": null,
+      "giro_andata": 2,
+      "giro_ritorno": null
+    },
+    {
+      "id": 10,
+      "nome": "Giada D’Errico",
+      "biglietto": "solo andata",
+      "via_carico": "Via Nilde Iotti 6",
+      "via_scarico": null,
+      "giro_andata": 2,
+      "giro_ritorno": null
+    },
+    {
+      "id": 11,
+      "nome": "Anna Luccitelli",
+      "biglietto": "solo andata",
+      "via_carico": "Via Nilde Iotti 6",
+      "via_scarico": null,
+      "giro_andata": 2,
+      "giro_ritorno": null
+    },
+    {
+      "id": 12,
+      "nome": "Tommaso Casolari",
+      "biglietto": "solo andata",
+      "via_carico": "Via Nilde Iotti 6",
+      "via_scarico": null,
+      "giro_andata": 2,
+      "giro_ritorno": null
+    },
+    {
+      "id": 13,
+      "nome": "Luca De Martino",
+      "biglietto": "solo andata",
+      "via_carico": "Via Nilde Iotti 6",
+      "via_scarico": null,
+      "giro_andata": 2,
+      "giro_ritorno": null
+    },
+    {
+      "id": 19,
+      "nome": "Luca Bertani",
+      "biglietto": "solo andata",
+      "via_carico": "Via Nilde Iotti",
+      "via_scarico": null,
+      "giro_andata": 2,
+      "giro_ritorno": null
+    },
+    {
+      "id": 14,
+      "nome": "chiara mambrini",
+      "biglietto": "andata e ritorno",
+      "via_carico": "via villafranca 5",
+      "via_scarico": "via villafranca 5",
+      "giro_andata": 3,
+      "giro_ritorno": 2
+    },
+    {
+      "id": 16,
+      "nome": "Benedetta Bonfa'",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Via Villafranca 5",
+      "via_scarico": "Via Renoir 14",
+      "giro_andata": 3,
+      "giro_ritorno": 2
+    },
+    {
+      "id": 20,
+      "nome": "giada di pietro",
+      "biglietto": "andata e ritorno",
+      "via_carico": "via ludovico antonio muratori 27",
+      "via_scarico": "via ludovico antonio muratori 27",
+      "giro_andata": 3,
+      "giro_ritorno": 3
+    },
+    {
+      "id": 21,
+      "nome": "Francesca Lombardi",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Via ludovico antonio muratori,27",
+      "via_scarico": "Via ludovico antonio muratori,27",
+      "giro_andata": 3,
+      "giro_ritorno": 3
+    },
+    {
+      "id": 22,
+      "nome": "Luca Gorgó",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Ludovico antonio muratori 27",
+      "via_scarico": "Ludovico Antonio muratori 27",
+      "giro_andata": 3,
+      "giro_ritorno": 3
+    },
+    {
+      "id": 23,
+      "nome": "Vittoria Borelli",
+      "biglietto": "andata e ritorno",
+      "via_carico": "via ludovico muratori 27",
+      "via_scarico": "via ludovico muratori 37",
+      "giro_andata": 3,
+      "giro_ritorno": 3
+    },
+    {
+      "id": 24,
+      "nome": "Emma cattini",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Strada statale 468 per Correggio 28b",
+      "via_scarico": "Strada statale 468 per Correggio 28b",
+      "giro_andata": 4,
+      "giro_ritorno": 3
+    },
+    {
+      "id": 25,
+      "nome": "Michele pezzani",
+      "biglietto": "andata e ritorno",
+      "via_carico": "Strada statale per Correggio 28b",
+      "via_scarico": "Strada statale 468 per Correggio 28b",
+      "giro_andata": 4,
+      "giro_ritorno": 3
+    }
+  ]
+}

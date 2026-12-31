@@ -1,0 +1,26 @@
+{
+  "name": "navigatore-navetta",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vitest run && vite build",
+    "typecheck": "tsc -p . && tsc -p src",
+    "test": "vitest run",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/google-sans-flex": "^6.0.2",
+    "maplibre-gl": "^6.23.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
